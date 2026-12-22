@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 current=$(date +%y.%m)
 version=${1:-$current}

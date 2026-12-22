@@ -84,6 +84,7 @@ RUN addgroup ejabberd -g 9000 \
 # Install required dependencies
 RUN apk upgrade --update-cache --no-progress \
     && apk add \
+    ca-certificates-bundle \
     expat \
     freetds \
     gd \
@@ -113,7 +114,8 @@ RUN chmod 755 bin/ejabberdctl bin/ejabberdapi bin/erl bin/captcha*.sh \
     && cp /home/ejabberd/lib/ejabberd-*/priv/sql/* /home/ejabberd/database/ \
     && cp /home/ejabberd/lib/ejabberd-*/priv/sql/* /home/ejabberd/sql/
 COPY --chown=ejabberd:ejabberd conf conf/
-ADD --chown=ejabberd:ejabberd https://download.process-one.net/cacert.pem conf/cacert.pem
+RUN cp /etc/ssl/certs/ca-certificates.crt conf/cacert.pem \
+    && chown ejabberd:ejabberd conf/cacert.pem
 
 # Setup runtime environment
 USER ejabberd
